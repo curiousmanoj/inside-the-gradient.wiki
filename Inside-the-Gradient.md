@@ -34,7 +34,7 @@ I used a simple architecture: look up a vector for each word, average those
 vectors, and feed the result into a small classifier. That gives me a short
 path to follow from the input text to the prediction:
 
-![Model architecture: token IDs, 8-dimensional embeddings, mean pooling, a 16-neuron ReLU hidden layer, and three sentiment outputs.](assets/inside-the-gradient-layers.png)
+![Model architecture: token IDs, 8-dimensional embeddings, mean pooling, a 16-neuron ReLU hidden layer, and three sentiment outputs.](https://github.com/curiousmanoj/inside-the-gradient/blob/main/assets/inside-the-gradient-layers.png)
 
 *The forward pass turns words into class probabilities. During training,
 gradients flow backward to update the embeddings and classifier parameters.*
@@ -127,7 +127,7 @@ them into three logits. This is the boundary between the fixed text-processing
 rules and the learned numerical representation.
 
 
-![PCA projection of learned eight-dimensional word embeddings, showing sentiment-related tokens in two dimensions.](assets/0-improved_word_embeddings_pca.png)
+![PCA projection of learned eight-dimensional word embeddings, showing sentiment-related tokens in two dimensions.](https://github.com/curiousmanoj/inside-the-gradient/blob/main/assets/0-improved_word_embeddings_pca.png)
 
 *A 2D PCA projection of the improved model's learned word vectors; PCA reduces
 the 8D vectors for inspection but does not add meaning.*
@@ -142,7 +142,7 @@ I also wanted to account for what "the weights" actually means here. Each of
 the eight pooled features connects to all 16 hidden neurons, and each hidden
 neuron connects to all three output logits:
 
-![Fully connected classifier: eight mean-pooled embedding features feed one hidden layer of 16 ReLU neurons, which feeds three output logits. Connections do not represent learned weight magnitudes.](assets/inspector-network.svg)
+![Fully connected classifier: eight mean-pooled embedding features feed one hidden layer of 16 ReLU neurons, which feeds three output logits. Connections do not represent learned weight magnitudes.](https://github.com/curiousmanoj/inside-the-gradient/blob/main/assets/inspector-network.svg)
 
 *Each connection carries a learned weight; the hidden and output layers also
 have biases. Lines show connectivity, not the strength or sign of trained weights.*
@@ -174,7 +174,7 @@ handling, and checkpoint selection.
 
 Both still follow this loop:
 
-![Training cycle: initialize parameters once, run a forward pass, compute loss, backpropagate gradients, update weights with SGD or Adam, and repeat for the next minibatch. Evaluate validation loss at epoch end.](assets/training-cycle.svg)
+![Training cycle: initialize parameters once, run a forward pass, compute loss, backpropagate gradients, update weights with SGD or Adam, and repeat for the next minibatch. Evaluate validation loss at epoch end.](https://github.com/curiousmanoj/inside-the-gradient/blob/main/assets/training-cycle.svg)
 
 *Initialization happens once. Each new minibatch starts another forward pass
 with the updated weights, not a freshly initialized model.*
@@ -339,7 +339,7 @@ accuracy, macro-F1, histories, and test confusion matrices.
 I want to see how the models reached those scores, not just compare the last
 number. These curves show the loss measured after each epoch:
 
-![Training and validation loss across 80 epochs for both recipes. The baseline declines gradually; the improved recipe drops much faster and has a brief validation-loss spike.](assets/training_curve.png)
+![Training and validation loss across 80 epochs for both recipes. The baseline declines gradually; the improved recipe drops much faster and has a brief validation-loss spike.](https://github.com/curiousmanoj/inside-the-gradient/blob/main/assets/training_curve.png)
 
 *Solid blue is training loss; dashed gray is validation loss. Each panel has
 its own vertical scale. These are loss curves, not learning-rate schedules.*
@@ -355,7 +355,7 @@ from epoch 78, even though the plot continues through epoch 80.
 Accuracy hides the kinds of mistakes a model makes. The confusion matrices
 break those mistakes down by class:
 
-![Test confusion matrices with true labels in rows and predictions in columns. Baseline correctly classifies 7 negative, 9 neutral, and 4 positive examples; improved correctly classifies 11, 12, and 10 respectively.](assets/confusion_matrics.png)
+![Test confusion matrices with true labels in rows and predictions in columns. Baseline correctly classifies 7 negative, 9 neutral, and 4 positive examples; improved correctly classifies 11, 12, and 10 respectively.](https://github.com/curiousmanoj/inside-the-gradient/blob/main/assets/confusion_matrics.png)
 
 *Rows are true labels; columns are predicted labels. Each row contains 12 test
 examples. Correct predictions lie on the diagonal.*
@@ -370,7 +370,7 @@ for 20 correct predictions versus 33, out of the same 36 test examples.
 The browser also lets me inspect a prediction outside the test-set table.
 Here, the input describes a damaged laptop and a frustrating support experience:
 
-![Side-by-side predictions for a complaint about a damaged laptop. Baseline predicts positive at about 40.55%, narrowly above negative at 40.38%; improved predicts negative at about 77.43%. Both report many unknown tokens.](assets/model-comparison.png)
+![Side-by-side predictions for a complaint about a damaged laptop. Baseline predicts positive at about 40.55%, narrowly above negative at 40.38%; improved predicts negative at about 77.43%. Both report many unknown tokens.](https://github.com/curiousmanoj/inside-the-gradient/blob/main/assets/model-comparison.png)
 
 *The same input goes through each model's own tokenizer and saved checkpoint.
 The displayed percentages are uncalibrated softmax scores, not confidence.*
